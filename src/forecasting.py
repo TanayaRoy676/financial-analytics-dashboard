@@ -14,7 +14,7 @@ def train_forecast_model(daily_df, forecast_days=90):
         daily_df['y'],
         trend='add',
         seasonal='add',
-        seasonal_periods=7  # weekly seasonality
+        seasonal_periods=7
     ).fit()
 
     forecast_values = model.forecast(forecast_days)
@@ -32,7 +32,7 @@ def train_forecast_model(daily_df, forecast_days=90):
 def plot_forecast(daily_df, forecast_df):
     fig = go.Figure()
 
-    # Actual revenue
+
     fig.add_trace(go.Scatter(
         x=daily_df['ds'],
         y=daily_df['y'],
@@ -40,7 +40,7 @@ def plot_forecast(daily_df, forecast_df):
         line=dict(color='#2196F3', width=2)
     ))
 
-    # Forecasted revenue
+
     fig.add_trace(go.Scatter(
         x=forecast_df['ds'],
         y=forecast_df['yhat'],

@@ -7,9 +7,9 @@ def generate_financial_data(n_customers=1000, save=True):
     np.random.seed(42)
 
     start_date = datetime(2022, 1, 1)
-    dates = [start_date + timedelta(days=i) for i in range(730)]  # 2 years
+    dates = [start_date + timedelta(days=i) for i in range(730)]  
 
-    # --- Transaction Data ---
+
     transactions = pd.DataFrame({
         'date': np.random.choice(dates, size=5000),
         'customer_id': np.random.randint(1, n_customers + 1, size=5000),
@@ -26,7 +26,7 @@ def generate_financial_data(n_customers=1000, save=True):
     transactions['date'] = pd.to_datetime(transactions['date'])
     transactions = transactions.sort_values('date').reset_index(drop=True)
 
-    # --- Customer Data (for churn) ---
+
     customers = pd.DataFrame({
         'customer_id': range(1, n_customers + 1),
         'tenure_months': np.random.randint(1, 48, size=n_customers),
@@ -36,7 +36,7 @@ def generate_financial_data(n_customers=1000, save=True):
         'region': np.random.choice(['North', 'South', 'East', 'West'], size=n_customers),
     })
 
-    # Churn logic — more realistic
+
     churn_prob = (
         0.3
         - 0.005 * customers['tenure_months']
